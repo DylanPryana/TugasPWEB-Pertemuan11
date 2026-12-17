@@ -1,0 +1,55 @@
+body {
+    background-color: #f4f6f9;
+}
+
+.bg-nusantara {
+    background-color: #0b4f8a;
+}
+
+.hero {
+    background: linear-gradient(135deg, #0b4f8a, #1a7fc4);
+}
+
+.langkah {
+    border-left: 4px solid #0b4f8a;
+}
+
+.langkah .nomor {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #0b4f8a;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.langkah.selesai {
+    border-left-color: #198754;
+}
+
+.langkah.selesai .nomor {
+    background-color: #198754;
+}
+
+.kartu-angka h2 {
+    font-weight: bold;
+    margin: 0;
+}
+
+.form-box {
+    max-width: 450px;
+    margin: 30px auto;
+}
+
+/* biar pas dicetak ga ada warna background aneh */
+@media print {
+    body {
+        background-color: white;
+    }
+    .card {
+        border: 1px solid #000 !important;
+    }
+}
