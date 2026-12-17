@@ -1,5 +1,7 @@
 <?php
 // mulai session buat nyimpen data login
+// nama session dibedain biar ga ketuker sama aplikasi lain di localhost (misal versi pertemuan 10)
+session_name("PPDB_NUSANTARA_V2");
 session_start();
 
 // setting koneksi database (default XAMPP: user root, password kosong)
@@ -17,7 +19,22 @@ if (!$db) {
 // cek apakah user sudah login dan role-nya sesuai
 // kalau belum login / role beda, lempar ke halaman login
 function cek_login($role) {
+    global $db;
+
     if (!isset($_SESSION['user_id']) || $_SESSION['role'] != $role) {
+        header("Location: ../login.php");
+        exit;
+    }
+
+    // pastiin akunnya masih ada di database (misal udah dihapus admin)
+    $stmt = mysqli_prepare($db, "SELECT id FROM users WHERE id = ? AND role = ?");
+    mysqli_stmt_bind_param($stmt, "is", $_SESSION['user_id'], $role);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+
+    if (mysqli_stmt_num_rows($stmt) == 0) {
+        session_unset();
+        session_destroy();
         header("Location: ../login.php");
         exit;
     }
